@@ -1,4 +1,4 @@
-# mistraltemplate1 - guida per Claude (template Jekyll adattivo)
+﻿# mistraltemplate1 - guida per Claude (template Jekyll adattivo)
 
 Template Jekyll per GitHub Pages: si clona, si cambia quasi solo `_config.yml` e il sito si adatta (lingua, URL, brand, menu, shop). Obiettivo e stato del lavoro: `PROGETTO_TEMPLATE.md`.
 
@@ -129,4 +129,4 @@ Tutto da Desktop Commander sul PC di Mirco, con Python. Il connettore GitHub non
 - Copia del template: l'originale e' `Desktop\gemini_auto\core\prodotto.py`; se si corregge uno, allineare l'altro.
 
 ## Giochi open source (01/12/2026)
-- Metodo piu veloce: git clone --depth 1 di una repo MIT con gioco statico, copiare index.html + js/style/meta in play/<nome>/ (Jekyll copia le cartelle senza front matter cosi come sono), tenere LICENSE.txt, togliere frasi tipo 'versione ufficiale'. Primo provato: 2048 (gabrielecirulli, MIT) -> /play/2048/. Controllare sempre licenza e link esterni/analytics prima di copiare.
+- Metodo piu veloce: git clone --depth 1 di una repo MIT con gioco statico, copiare index.html + js/style/meta in giochi/<categoria>/<nome>/ (es. giochi/azione/space-shooter/) (Jekyll copia le cartelle senza front matter cosi come sono), tenere LICENSE.txt, togliere frasi tipo 'versione ufficiale'. Gioco attuale: space-shooter (MIT) -> /giochi/azione/space-shooter/ (NON usare /play/). Aggiungere ogni gioco anche in _data/giochi.yml. Controllare sempre licenza e link esterni/analytics prima di copiare.

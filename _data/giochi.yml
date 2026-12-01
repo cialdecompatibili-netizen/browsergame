@@ -1,7 +1,7 @@
-# ELENCO GIOCHI (usato da _includes/giochi-lista.html). cat = slug categoria (azione, puzzle, ...). Per un nuovo gioco: copia un blocco.
+﻿# ELENCO GIOCHI (usato da _includes/giochi-lista.html). cat = slug categoria (azione, puzzle, ...). Per un nuovo gioco: copia un blocco.
 # img = anteprima (sfondo); sprite = immagine sopra (opzionale); video = mp4 anteprima al passaggio mouse (opzionale)
 - title: "Generic Space Shooter"
-  url: /play/space-shooter/
+  url: /giochi/azione/space-shooter/
   cat: azione
   badge: "Sparatutto spaziale"
   desc: "Pilota la tua nave, spara alle ondate di nemici, raccogli potenziamenti e batti il record."
