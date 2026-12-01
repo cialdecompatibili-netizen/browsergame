@@ -7,13 +7,13 @@ body.neon a.nv__dd-item:hover{background:#15183a;color:#00f0ff}
 body.neon .page__title,body.neon .page__content h1{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;letter-spacing:.02em;color:#fff;text-shadow:0 0 8px #00f0ff,0 0 26px #00f0ff88,0 0 46px #ff2bd666}
 body.neon .page__content,body.neon .page__content p,body.neon .page__content li{color:#c9d2ff}
 body.neon .page__content a{color:var(--n1)}
-.gm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.6rem;margin:1.6rem 0}
-.gm-card{position:relative;background:#0e1130;border:1px solid #00f0ff55;border-radius:16px;overflow:hidden;box-shadow:0 0 14px #00f0ff22;transition:transform .25s,box-shadow .25s,border-color .25s}
-.gm-card:hover,.gm-card:focus-within{transform:translateY(-6px) scale(1.015);border-color:#ff2bd6;box-shadow:0 0 0 1px #ff2bd6,0 0 28px #ff2bd699,0 0 60px #00f0ff44}
-.gm-thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#05061a}
+.gm-grid{display:flex;flex-direction:column;gap:1.1rem;margin:1.6rem 0}
+.gm-card{position:relative;display:flex;align-items:stretch;background:#0e1130;border:1px solid #00f0ff55;border-radius:16px;overflow:hidden;box-shadow:0 0 14px #00f0ff22;transition:transform .25s,box-shadow .25s,border-color .25s}
+.gm-card:hover,.gm-card:focus-within{transform:translateY(-2px);border-color:#ff2bd6;box-shadow:0 0 0 1px #ff2bd6,0 0 28px #ff2bd699,0 0 60px #00f0ff44}
+.gm-thumb{position:relative;flex:0 0 clamp(240px,38%,420px);min-height:200px;overflow:hidden;background:#05061a}
 .gm-thumb .gm-bg,.gm-thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s;filter:saturate(1.4) contrast(1.1)}
 .gm-card:hover .gm-bg{transform:scale(1.12)}
-.gm-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#0e1130 100%),repeating-linear-gradient(0deg,#0000 0 3px,#0003 3px 4px);pointer-events:none}
+.gm-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,#0e1130 100%),repeating-linear-gradient(0deg,#0000 0 3px,#0003 3px 4px);pointer-events:none}
 .gm-sprite{position:absolute;z-index:1;filter:drop-shadow(0 0 10px #00f0ff);image-rendering:auto}
 .gm-s1{width:22%;left:39%;bottom:10%;animation:gmfloat 2.4s ease-in-out infinite}
 .gm-s2{width:13%;left:15%;top:12%;filter:drop-shadow(0 0 10px #ff2bd6);animation:gmdrop 3s linear infinite}
@@ -22,12 +22,12 @@ body.neon .page__content a{color:var(--n1)}
 .gm-badge{position:absolute;z-index:2;top:10px;left:10px;font:700 .66rem 'Space Grotesk',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#070816;background:var(--n3);padding:3px 10px;border-radius:999px;box-shadow:0 0 12px #b6ff0099}
 .gm-play{position:absolute;z-index:2;right:12px;bottom:12px;font:700 .85rem 'Space Grotesk',system-ui,sans-serif;letter-spacing:.12em;color:#fff;background:linear-gradient(90deg,#ff2bd6,#7a3cff);padding:7px 14px;border-radius:999px;box-shadow:0 0 16px #ff2bd6aa;opacity:0;transform:translateY(8px);transition:.25s}
 .gm-card:hover .gm-play,.gm-card:focus-within .gm-play{opacity:1;transform:none}
-.gm-body{padding:1rem 1.2rem 1.2rem}
+.gm-body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.2rem;padding:1rem 1.4rem}
 .gm-title{font-family:'Space Grotesk',system-ui,sans-serif;font-size:1.3rem;font-weight:700;color:#fff!important;text-decoration:none!important;text-shadow:0 0 10px #00f0ff88}
 .gm-title::after{content:"";position:absolute;inset:0;z-index:3}
 .gm-title:focus-visible{outline:none}.gm-title:focus-visible::after{outline:3px solid #00f0ff;outline-offset:-3px;border-radius:16px}
 .gm-desc{margin:.4rem 0 .7rem;font-size:.93rem;line-height:1.5;color:#aab4e6}
 .gm-meta{font-size:.78rem;color:#00f0ff;letter-spacing:.04em}
 .gm-soon{padding:2rem;border:1px dashed #ff2bd688;border-radius:14px;text-align:center;font-size:1.1rem;color:#ffb3f2;box-shadow:inset 0 0 30px #ff2bd622}
-@media(max-width:640px){.gm-play{opacity:1;transform:none}}
+@media(max-width:640px){.gm-card{flex-direction:column}.gm-thumb{flex:none;width:100%;min-height:0;aspect-ratio:16/10}.gm-thumb::after{background:linear-gradient(180deg,transparent 55%,#0e1130 100%)}.gm-play{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.gm-sprite{animation:none}.gm-card,.gm-bg{transition:none}}
