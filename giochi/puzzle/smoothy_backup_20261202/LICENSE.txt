@@ -1,0 +1,1 @@
+﻿Smoothy (esempio ufficiale GDevelop, D8H) e runtime GDevelop: licenza MIT. https://github.com/GDevelopApp/GDevelop-examples
