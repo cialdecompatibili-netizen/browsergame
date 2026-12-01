@@ -532,7 +532,7 @@
             this.updatePending = false;
 
             var now = getTimeStamp();
-            var deltaTime = now - (this.time || now);
+            var deltaTime = Math.min(now - (this.time || now), 50);
             this.time = now;
 
             if (this.playing) {
@@ -1400,7 +1400,10 @@
                     if (this.typeConfig.speedOffset) {
                         speed += this.speedOffset;
                     }
-                    this.xPos -= Math.floor((speed * FPS / 1000) * deltaTime);
+                    this.carry = (this.carry || 0) + (speed * FPS / 1000) * deltaTime;
+                    var step = Math.floor(this.carry);
+                    this.carry -= step;
+                    this.xPos -= step;
 
                     // Update frame
                     if (this.typeConfig.numFrames) {
@@ -2218,7 +2221,10 @@
          */
         update: function (speed) {
             if (!this.remove) {
-                this.xPos -= Math.ceil(speed);
+                this.carry = (this.carry || 0) + speed;
+                var cstep = Math.floor(this.carry);
+                this.carry -= cstep;
+                this.xPos -= cstep;
                 this.draw();
 
                 // Mark as removeable if no longer in the canvas.
@@ -2503,7 +2509,9 @@
          * @param {number} speed
          */
         update: function (deltaTime, speed) {
-            var increment = Math.floor(speed * (FPS / 1000) * deltaTime);
+            this.carry = (this.carry || 0) + speed * (FPS / 1000) * deltaTime;
+            var increment = Math.floor(this.carry);
+            this.carry -= increment;
 
             if (this.xPos[0] <= 0) {
                 this.updateXPos(0, increment);
