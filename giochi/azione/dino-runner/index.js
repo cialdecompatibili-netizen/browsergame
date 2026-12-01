@@ -937,7 +937,8 @@
         var ratio = devicePixelRatio / backingStoreRatio;
 
         // Upscale the canvas if the two ratios don't match
-        if (devicePixelRatio !== backingStoreRatio) {
+        ratio = Math.max(ratio, 2);
+        if (true) {
             var oldWidth = opt_width || canvas.width;
             var oldHeight = opt_height || canvas.height;
 
@@ -950,6 +951,7 @@
             // Scale the context to counter the fact that we've manually scaled
             // our canvas element.
             context.scale(ratio, ratio);
+            context.imageSmoothingEnabled = false;
             return true;
         } else if (devicePixelRatio == 1) {
             // Reset the canvas width / height. Fixes scaling bug when the page is
@@ -1400,10 +1402,7 @@
                     if (this.typeConfig.speedOffset) {
                         speed += this.speedOffset;
                     }
-                    this.carry = (this.carry || 0) + (speed * FPS / 1000) * deltaTime;
-                    var step = Math.floor(this.carry);
-                    this.carry -= step;
-                    this.xPos -= step;
+                    this.xPos -= (speed * FPS / 1000) * deltaTime;
 
                     // Update frame
                     if (this.typeConfig.numFrames) {
@@ -2221,10 +2220,7 @@
          */
         update: function (speed) {
             if (!this.remove) {
-                this.carry = (this.carry || 0) + speed;
-                var cstep = Math.floor(this.carry);
-                this.carry -= cstep;
-                this.xPos -= cstep;
+                this.xPos -= speed;
                 this.draw();
 
                 // Mark as removeable if no longer in the canvas.
@@ -2509,9 +2505,7 @@
          * @param {number} speed
          */
         update: function (deltaTime, speed) {
-            this.carry = (this.carry || 0) + speed * (FPS / 1000) * deltaTime;
-            var increment = Math.floor(this.carry);
-            this.carry -= increment;
+            var increment = speed * (FPS / 1000) * deltaTime;
 
             if (this.xPos[0] <= 0) {
                 this.updateXPos(0, increment);
