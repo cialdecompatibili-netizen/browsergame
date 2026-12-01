@@ -9,3 +9,10 @@
   sprite: /assets/images/giochi/space-shooter-nave.png
   sprite2: /assets/images/giochi/space-shooter-nemico.png
   controlli: "Mouse o frecce + spazio"
+- title: "Palline Colorate"
+  url: /giochi/puzzle/palline-colorate/
+  cat: puzzle
+  badge: "Puzzle a percorso"
+  desc: "Ruota, mira e spara palline colorate: forma gruppi da 3 o più dello stesso colore prima che arrivino in fondo al percorso. 4 livelli e un editor per crearne di tuoi."
+  img: /assets/images/giochi/palline-colorate.svg
+  controlli: "Mouse per mirare, clic per sparare, Spazio per scambiare"

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palline Colorate - gioco di palline a percorso</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="splash-screen">
+    <h1>Palline Colorate</h1>
+    <p>Clicca per scegliere il livello</p>
+    <p style="font-size:.9em;opacity:.85">Mouse = mira &middot; clic = spara &middot; Spazio = scambia palla</p>
+    <div class="designer-credit-menu">Gioco di Kaigiii (licenza MIT), tradotto in italiano</div>
+  </div>
+    <div id="level-select-screen">
+      <div class="title-header">
+        <span class="main-title">Palline Colorate</span>
+        <span class="sub-title">Scegli il livello</span>
+      </div>
+    <div id="level-buttons-container"></div>
+    <div id="custom-level-editor" class="hidden">
+      <h3>Editor di livelli <button id="help-button">?</button></h3>
+      <p>Usa il parametro 't' (da 0 a 12.5) per disegnare il percorso</p>
+      <div class="row">
+        <label for="formulaX">X(t) = width/2 + </label>
+        <input type="text" id="formulaX" value="200 * Math.sin(t)">
+      </div>
+      <div class="row">
+        <label for="formulaY">Y(t) = height/2 + </label>
+        <input type="text" id="formulaY" value="200 * Math.sin(2*t)">
+      </div>
+      <p id="formula-error" class="error-message hidden"></p>
+    </div>
+    <div id="settings-panel">
+      <div class="row">
+        <label for="colorCount">Numero di colori</label>
+        <input type="range" id="colorCount" min="2" max="6" value="3" />
+        <span id="colorCountValue">3</span>
+      </div>
+      <div class="row">
+        <label for="ballCount">Numero di palline</label>
+        <input type="range" id="ballCount" min="30" max="100" value="50" />
+        <span id="ballCountValue">50</span>
+      </div>
+      <div class="row">
+        <label for="speed">Velocità (secondi per tutto il percorso)</label>
+        <input type="range" id="speed" min="60" max="240" value="120" />
+        <span id="speedValue">120</span>
+      </div>
+      <button id="start-game-button">Inizia a giocare</button>
+    </div>
+    <div class="designer-credit-menu">Gioco di Kaigiii (licenza MIT), tradotto in italiano</div>
+  </div>
+  <canvas id="gameCanvas"></canvas>
+  <div id="game-ui-overlay" class="hidden">
+    <button id="back-to-menu-button">Indietro</button>
+    <div id="timer">00:00.000</div>
+    <div id="designer-credit">Gioco di Kaigiii (licenza MIT), tradotto in italiano</div>
+  </div>
+  <div id="game-over-screen" class="hidden">
+    <div class="message-box">
+      <h2 id="game-over-message"></h2>
+      <div class="buttons">
+        <button id="restart-level-button">Ricomincia</button>
+        <button id="return-to-menu-button">Torna al menu</button>
+      </div>
+    </div>
+  </div>
+  <div id="help-modal" class="hidden">
+    <div class="modal-content">
+      <button class="close-button">&times;</button>
+      <h2>Come creare un livello personalizzato?</h2>
+      <p>Diventa un artista della matematica: disegna un percorso unico con le equazioni parametriche.</p>
+      
+      <h3>Il motore: <code>t</code></h3>
+      <p>Immagina una barra che scorre da 0 a 12.5. Tutta la tua creatività ruota attorno a questa variabile <code>t</code> 來展開。</p>
+
+      <h3>Il libro di magia matematica: <code>Math</code></h3>
+      <p>È una cassetta degli attrezzi già pronta: ricordati di scrivere <code>Math.</code> prima della funzione.</p>
+      <ul>
+        <li><code>Math.sin(t)</code> - seno, crea onde morbide.</li>
+        <li><code>Math.cos(t)</code> - coseno, insieme al seno disegna cerchi.</li>
+        <li><code>Math.pow(t, 2)</code> - potenza (t al quadrato).</li>
+        <li><code>Math.sqrt(t)</code> - radice quadrata.</li>
+        <li><code>Math.PI</code> - pi greco π (circa 3,14).</li>
+        <li><code>Math.abs(t)</code> - valore assoluto.</li>
+      </ul>
+
+      <h3>Strumenti di base</h3>
+      <p>Puoi usare liberamente numeri e operatori come <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> e le parentesi <code>()</code>.</p>
+    </div>
+  </div>
+  <script src="./script.js" defer></script>
+</body>
+</html>
+
+
