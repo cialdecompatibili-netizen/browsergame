@@ -1,4 +1,4 @@
-# ELENCO GIOCHI (usato da _includes/giochi-lista.html). cat = slug categoria (azione, puzzle, ...). Per un nuovo gioco: copia un blocco.
+﻿# ELENCO GIOCHI (usato da _includes/giochi-lista.html). cat = slug categoria (azione, puzzle, ...). Per un nuovo gioco: copia un blocco.
 # img = anteprima (sfondo); sprite = immagine sopra (opzionale); video = mp4 anteprima al passaggio mouse (opzionale)
 - title: "Generic Space Shooter"
   url: /giochi/azione/space-shooter/
@@ -9,10 +9,62 @@
   sprite: /assets/images/giochi/space-shooter-nave.png
   sprite2: /assets/images/giochi/space-shooter-nemico.png
   controlli: "Mouse o frecce + spazio"
-- title: "Sfere Magiche"
-  url: /giochi/puzzle/sfere-magiche/
+- title: "Smoothy"
+  url: /giochi/puzzle/smoothy/
   cat: puzzle
-  badge: "Puzzle arcade"
-  desc: "Spara alle sfere e combina 3 colori uguali prima che la catena arrivi al teschio. 12 livelli e potenziamenti: laser, rallenta e ferma."
-  img: /assets/images/giochi/chroma-orbs.svg
-  controlli: "Mouse o dito per mirare e sparare. Tasti 1, 2, 3 per i potenziamenti"
+  badge: "Puzzle a sfere"
+  desc: "Spara alle sfere colorate e unisci 3 o piu dello stesso colore prima che la catena arrivi in fondo. Livelli, curve e bolle bonus."
+  img: /assets/images/giochi/smoothy.svg
+  sprite: /giochi/puzzle/smoothy/BlueBubble.png
+  controlli: "Mouse o dito per mirare e sparare"
+- title: "2048"
+  url: /giochi/puzzle/2048/
+  cat: puzzle
+  badge: "Puzzle numerico"
+  desc: "Fai scorrere le tessere e unisci i numeri uguali fino a ottenere 2048."
+  img: /assets/images/giochi/2048.svg
+  controlli: "Frecce o swipe"
+- title: "Tetris"
+  url: /giochi/puzzle/tetris/
+  cat: puzzle
+  badge: "Puzzle classico"
+  desc: "Incastra i blocchi che cadono e completa le righe per eliminarle."
+  img: /assets/images/giochi/tetris.svg
+  controlli: "Frecce + spazio"
+- title: "Campo Minato"
+  url: /giochi/puzzle/campo-minato/
+  cat: puzzle
+  badge: "Puzzle logico"
+  desc: "Scopri le caselle senza toccare le mine. Usa i numeri per ragionare."
+  img: /assets/images/giochi/campo-minato.svg
+  controlli: "Mouse: click e tasto destro"
+- title: "Floppy Bird"
+  url: /giochi/arcade/floppy-bird/
+  cat: arcade
+  badge: "Arcade"
+  desc: "Fai volare l uccellino tra i tubi senza toccarli. Facile da capire, difficile da battere."
+  img: /assets/images/giochi/floppy-bird.svg
+  controlli: "Click, tocco o spazio"
+- title: "AntiPacMan"
+  url: /giochi/arcade/antipacman/
+  cat: arcade
+  badge: "Arcade"
+  desc: "Un classico ribaltato: stavolta tocca a te fare paura ai fantasmi."
+  img: /assets/images/giochi/antipacman.svg
+  controlli: "Frecce o swipe"
+- title: "Corsa Pseudo-3D"
+  url: /giochi/corse/javascript-racer/
+  cat: corse
+  badge: "Corse"
+  desc: "Corsa arcade ad alta velocita su strada con colline e curve."
+  img: /assets/images/giochi/javascript-racer.svg
+  controlli: "Frecce"
+- title: "Radius Raid"
+  url: /giochi/sparatutto/radius-raid/
+  cat: sparatutto
+  badge: "Sparatutto spaziale"
+  desc: "Difendi lo spazio da ondate di nemici in questo shooter arcade."
+  img: /assets/images/giochi/radius-raid.svg
+  controlli: "Mouse + click"
+
+

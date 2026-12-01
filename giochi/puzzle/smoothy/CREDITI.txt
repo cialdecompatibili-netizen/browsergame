@@ -1,0 +1,1 @@
+﻿Smoothy di D8H (https://d8h.itch.io/smoothy), esempio ufficiale di GDevelop. Codice con licenza MIT. Costruito con il runtime GDevelop (MIT). Testi tradotti in italiano.
