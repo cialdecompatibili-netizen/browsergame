@@ -31,3 +31,29 @@
 # Per levare una tendina: cancella il blocco, la voce torna un link normale.
 # Documentazione del funzionamento: commento in testa a _includes/masthead.html.
 # =====================================================================================
+
+Giochi:
+  - title: "Azione"
+    url: /giochi/azione/
+  - title: "Avventura"
+    url: /giochi/avventura/
+  - title: "Puzzle"
+    url: /giochi/puzzle/
+  - title: "Strategia"
+    url: /giochi/strategia/
+  - title: "Sparatutto"
+    url: /giochi/sparatutto/
+  - title: "Corse"
+    url: /giochi/corse/
+  - title: "Sport"
+    url: /giochi/sport/
+  - title: "Giochi di ruolo"
+    url: /giochi/ruolo/
+  - title: "Simulazione"
+    url: /giochi/simulazione/
+  - title: "Arcade"
+    url: /giochi/arcade/
+  - title: "Giochi di carte"
+    url: /giochi/carte/
+  - title: "Educativi"
+    url: /giochi/educativi/
