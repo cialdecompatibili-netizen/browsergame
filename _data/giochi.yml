@@ -9,10 +9,10 @@
   sprite: /assets/images/giochi/space-shooter-nave.png
   sprite2: /assets/images/giochi/space-shooter-nemico.png
   controlli: "Mouse o frecce + spazio"
-- title: "Chroma Orbs"
-  url: /giochi/puzzle/chroma-orbs/
+- title: "Sfere Magiche"
+  url: /giochi/puzzle/sfere-magiche/
   cat: puzzle
   badge: "Puzzle arcade"
-  desc: "Mira, spara e combina 3 sfere dello stesso colore prima che la catena arrivi al buco. 4 percorsi, velocità regolabile e un editor per creare i tuoi livelli."
+  desc: "Spara alle sfere e combina 3 colori uguali prima che la catena arrivi al teschio. 12 livelli e potenziamenti: laser, rallenta e ferma."
   img: /assets/images/giochi/chroma-orbs.svg
-  controlli: "Mouse per mirare, clic per sparare, Spazio per scambiare"
+  controlli: "Mouse o dito per mirare e sparare. Tasti 1, 2, 3 per i potenziamenti"
