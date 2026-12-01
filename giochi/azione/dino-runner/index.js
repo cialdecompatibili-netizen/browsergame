@@ -528,12 +528,20 @@
         /**
          * Update the game frame and schedules the next one.
          */
-        update: function () {
+        update: function (ts) {
             this.updatePending = false;
 
-            var now = getTimeStamp();
-            var deltaTime = Math.min(now - (this.time || now), 50);
+            var now = (typeof ts === 'number' && !IS_IOS) ? ts : getTimeStamp();
+            var rawDelta = Math.max(0, now - (this.time || now));
             this.time = now;
+            // Delta smoothing: media degli ultimi 10 frame (toglie il jitter di vsync/timer)
+            var hist = this.deltaHist || (this.deltaHist = []);
+            if (rawDelta > 100) { hist.length = 0; rawDelta = Math.min(rawDelta, 50); }
+            hist.push(rawDelta);
+            if (hist.length > 10) { hist.shift(); }
+            var dsum = 0;
+            for (var di = 0; di < hist.length; di++) { dsum += hist[di]; }
+            var deltaTime = Math.min(dsum / hist.length, 50);
 
             if (this.playing) {
                 this.clearCanvas();
