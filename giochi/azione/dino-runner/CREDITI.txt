@@ -1,0 +1,1 @@
+﻿Dino Runner: gioco T-Rex estratto da Chromium da Wayou Liu (https://github.com/wayou/t-rex-runner). Licenza BSD 3-Clause, vedi LICENSE. Testi tradotti in italiano.

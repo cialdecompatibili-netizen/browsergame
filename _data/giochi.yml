@@ -66,5 +66,11 @@
   desc: "Difendi lo spazio da ondate di nemici in questo shooter arcade."
   img: /assets/images/giochi/radius-raid.svg
   controlli: "Mouse + click"
-
+- title: "Dino Runner"
+  url: /giochi/azione/dino-runner/
+  cat: azione
+  badge: "Runner a scorrimento"
+  desc: "Il famoso dinosauro di Chrome: corri nel deserto, salta i cactus e schiva gli uccelli. Sempre piu veloce, anche di notte."
+  img: /assets/images/giochi/dino-runner.svg
+  controlli: "Spazio o tocco per saltare, freccia giu per abbassarsi"
 
