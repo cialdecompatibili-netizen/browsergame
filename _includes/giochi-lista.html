@@ -16,7 +16,7 @@
       <span class="gm-play">&#9654; GIOCA</span>
     </div>
     <div class="gm-body">
-      <a href="{{ g.url | relative_url }}" class="gm-title">{{ g.title }}</a>
+      <a href="{{ g.url | relative_url }}" class="gm-title" target="_blank" rel="noopener">{{ g.title }}</a>
       <p class="gm-desc">{{ g.desc }}</p>
       {%- if g.controlli %}<div class="gm-meta">&#127918; {{ g.controlli }}</div>{% endif %}
     </div>
