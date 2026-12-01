@@ -354,3 +354,17 @@ body {
 }
 
 
+
+
+/* ===== Stile neon (menu) ===== */
+body{background:radial-gradient(1200px 700px at 20% -10%,#2b1a6e,transparent 60%),radial-gradient(900px 600px at 110% 20%,#4a0a5f,transparent 55%),#070816!important}
+#splash-screen,#level-select-screen{color:#fff;font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;text-align:center}
+#splash-screen h1,.main-title{font-size:clamp(2.4rem,7vw,4.5rem);letter-spacing:.04em;color:#fff;text-shadow:0 0 8px #00f0ff,0 0 28px #00f0ff99,0 0 56px #ff2bd677}
+.sub-title{color:#ff9bec;text-shadow:0 0 10px #ff2bd6aa}
+#level-buttons-container button{background:linear-gradient(180deg,#1b1f4d,#0e1130);color:#fff;border:1px solid #00f0ff88;border-radius:12px;padding:10px 18px;margin:6px;font-weight:700;cursor:pointer;box-shadow:0 0 12px #00f0ff33;transition:.2s}
+#level-buttons-container button:hover,#level-buttons-container button.selected{border-color:#ff2bd6;box-shadow:0 0 20px #ff2bd699;transform:translateY(-2px)}
+#settings-panel{background:rgba(14,17,48,.85)!important;border:1px solid #00f0ff55;box-shadow:0 0 24px #00f0ff22}
+#settings-panel button,.buttons button,#back-to-menu-button{background:linear-gradient(90deg,#ff2bd6,#7a3cff)!important;color:#fff;border:0;border-radius:10px;font-weight:700;padding:10px 16px;cursor:pointer;box-shadow:0 0 16px #ff2bd677}
+#timer{color:#00f0ff;text-shadow:0 0 10px #00f0ff;font-family:'Space Grotesk',monospace}
+.message-box{background:rgba(14,17,48,.95)!important;border:1px solid #ff2bd6;box-shadow:0 0 40px #ff2bd677;color:#fff}
+.designer-credit-menu,#designer-credit{color:#8a93c9;font-size:.8rem}

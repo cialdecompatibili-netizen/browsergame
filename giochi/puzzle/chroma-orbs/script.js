@@ -1,5 +1,99 @@
 'use strict';
 
+/* ===== GRAFICA (aggiunta): sfere lucide, percorso in pietra, teschio, cannone ===== */
+const ORB_PAL = {'#ff6347':'#ff2d55','#90ee90':'#19d96b','#add8e6':'#2f8bff','#ffd700':'#ffc21a','#da70d6':'#b44cff','#ffa500':'#ff7a1a'};
+function hexToRgb(h) {
+  h = String(h).replace('#', '');
+  if (h.length === 3) h = h.split('').map(c => c + c).join('');
+  const n = parseInt(h, 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+function shade(hex, amt) {
+  const [r, g, b] = hexToRgb(hex);
+  const f = (v) => Math.max(0, Math.min(255, Math.round(amt >= 0 ? v + (255 - v) * amt : v * (1 + amt))));
+  return 'rgb(' + f(r) + ',' + f(g) + ',' + f(b) + ')';
+}
+function drawOrb(ctx, x, y, r, color, alpha, spin) {
+  if (r <= 0.5) return;
+  const c = ORB_PAL[color] || color;
+  ctx.save();
+  ctx.globalAlpha = alpha == null ? 1 : alpha;
+  ctx.fillStyle = 'rgba(0,0,0,0.38)';
+  ctx.beginPath();
+  ctx.ellipse(x + r * 0.22, y + r * 0.42, r * 0.98, r * 0.88, 0, 0, Math.PI * 2);
+  ctx.fill();
+  const g = ctx.createRadialGradient(x - r * 0.38, y - r * 0.42, r * 0.08, x, y, r);
+  g.addColorStop(0, shade(c, 0.7));
+  g.addColorStop(0.3, shade(c, 0.12));
+  g.addColorStop(0.75, c);
+  g.addColorStop(1, shade(c, -0.6));
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+  ctx.lineWidth = r * 0.2;
+  ctx.beginPath(); ctx.arc(x, y, r * 0.6, (spin || 0), (spin || 0) + 1.5); ctx.stroke();
+  const g2 = ctx.createRadialGradient(x + r * 0.35, y + r * 0.55, 0, x + r * 0.35, y + r * 0.55, r * 0.7);
+  g2.addColorStop(0, 'rgba(255,255,255,0.28)');
+  g2.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = g2;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.88)';
+  ctx.beginPath();
+  ctx.ellipse(x - r * 0.36, y - r * 0.44, r * 0.3, r * 0.17, -0.7, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.45)';
+  ctx.beginPath(); ctx.arc(x + r * 0.4, y + r * 0.35, r * 0.07, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = shade(c, -0.7);
+  ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.arc(x, y, r - 0.4, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+}
+function rnd(seed) { let t = seed >>> 0; return () => { t += 0x6D2B79F5; let x = Math.imul(t ^ (t >>> 15), 1 | t); x ^= x + Math.imul(x ^ (x >>> 7), 61 | x); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
+function buildBackdrop(w, h, pts) {
+  const cv = document.createElement('canvas');
+  cv.width = w; cv.height = h;
+  const c = cv.getContext('2d');
+  const bg = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.max(w, h) * 0.75);
+  bg.addColorStop(0, '#2b1a6e');
+  bg.addColorStop(0.55, '#150c3d');
+  bg.addColorStop(1, '#05030f');
+  c.fillStyle = bg; c.fillRect(0, 0, w, h);
+  c.strokeStyle = 'rgba(120,90,255,0.10)';
+  for (let i = 1; i < 14; i++) { c.lineWidth = i % 3 === 0 ? 3 : 1; c.beginPath(); c.arc(w / 2, h / 2, i * Math.min(w, h) * 0.07, 0, Math.PI * 2); c.stroke(); }
+  const R = rnd(42);
+  for (let i = 0; i < 160; i++) {
+    const x = R() * w, y = R() * h, r = 1 + R() * 2.6;
+    c.fillStyle = 'rgba(' + (R() > 0.5 ? '0,240,255' : '255,43,214') + ',' + (0.08 + R() * 0.2).toFixed(2) + ')';
+    c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+  }
+  if (pts && pts.length > 1) {
+    const stroke = (wd, col, dash, off) => {
+      c.save();
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      c.lineWidth = wd; c.strokeStyle = col;
+      if (dash) c.setLineDash(dash);
+      c.translate(0, off || 0);
+      c.beginPath(); c.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) c.lineTo(pts[i].x, pts[i].y);
+      c.stroke(); c.restore();
+    };
+    stroke(46, 'rgba(0,0,0,0.5)', null, 4);
+    stroke(42, '#6b4a1e');
+    stroke(39, '#e2bb62');
+    stroke(36, '#9a7330');
+    stroke(33, '#1c0f33');
+    stroke(29, '#241344');
+    stroke(23, '#190b2e');
+    stroke(2, 'rgba(255,215,120,0.28)', [2, 16]);
+  }
+  const vg = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.35, w / 2, h / 2, Math.max(w, h) * 0.8);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.6)');
+  c.fillStyle = vg; c.fillRect(0, 0, w, h);
+  return cv;
+}
+
+
 // Levels database
 const Levels = [
   {
@@ -98,27 +192,38 @@ class Launcher {
   }
 
   draw(ctx) {
-    // Body
+    const R = this.radius;
     ctx.save();
-    ctx.fillStyle = '#222';
-    ctx.strokeStyle = '#aaa';
-    ctx.lineWidth = 2;
+    const pg = ctx.createRadialGradient(this.x - 6, this.y - 8, 4, this.x, this.y, R + 12);
+    pg.addColorStop(0, '#f6d77a'); pg.addColorStop(0.6, '#b98a2e'); pg.addColorStop(1, '#4a3210');
+    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    ctx.beginPath(); ctx.arc(this.x + 3, this.y + 5, R + 13, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = pg;
+    ctx.beginPath(); ctx.arc(this.x, this.y, R + 12, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#2a1b08'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.translate(this.x, this.y);
+    ctx.rotate(this.angle);
+    const bg = ctx.createLinearGradient(0, -R, 0, R);
+    bg.addColorStop(0, '#5df5a8'); bg.addColorStop(0.5, '#10a35f'); bg.addColorStop(1, '#064d2e');
+    const gg = ctx.createLinearGradient(0, -10, 0, 10);
+    gg.addColorStop(0, '#fff1b8'); gg.addColorStop(0.5, '#e0a82e'); gg.addColorStop(1, '#6b4a10');
+    ctx.fillStyle = gg;
     ctx.beginPath();
-    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+    if (ctx.roundRect) ctx.roundRect(4, -10, R + 22, 20, 6); else ctx.rect(4, -10, R + 22, 20);
     ctx.fill();
-    ctx.stroke();
-
-    // Barrel
-    const barrelLength = this.radius + 18;
-    const tipX = this.x + Math.cos(this.angle) * barrelLength;
-    const tipY = this.y + Math.sin(this.angle) * barrelLength;
-    ctx.strokeStyle = '#ddd';
-    ctx.lineWidth = 4;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(this.x, this.y);
-    ctx.lineTo(tipX, tipY);
-    ctx.stroke();
+    ctx.strokeStyle = '#3a2808'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#2a1b08';
+    ctx.beginPath(); ctx.arc(R + 24, 0, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = bg;
+    ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#043d24'; ctx.lineWidth = 2; ctx.stroke();
+    for (const sy of [-1, 1]) {
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(R * 0.35, sy * R * 0.72, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#111';
+      ctx.beginPath(); ctx.arc(R * 0.5, sy * R * 0.72, 3, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
 
     const cx = this.x;
     const cy = this.y;
@@ -129,43 +234,20 @@ class Launcher {
 
     const isAnimating = this.swapAnimationTimer > 0 && this.nextBall && this.queuedBall;
     if (isAnimating) {
-      const progress = Math.max(0, Math.min(1, this.swapAnimationTimer / this.swapDuration)); // 1->0
-      const t = 1 - progress; // 0->1
-
-      // nextBall moves from center to queued position and shrinks
-      const nX = cx + (qxBase - cx) * t;
-      const nY = cy + (qyBase - cy) * t;
-      const nR = nextBaseR + (queuedBaseR - nextBaseR) * t;
-      ctx.fillStyle = this.nextBall.color;
-      ctx.beginPath();
-      ctx.arc(nX, nY, nR, 0, Math.PI * 2);
-      ctx.fill();
-
-      // queuedBall moves from queued position to center and grows
-      const qX = qxBase + (cx - qxBase) * t;
-      const qY = qyBase + (cy - qyBase) * t;
-      const qR = queuedBaseR + (nextBaseR - queuedBaseR) * t;
-      ctx.fillStyle = this.queuedBall.color;
-      ctx.beginPath();
-      ctx.arc(qX, qY, qR, 0, Math.PI * 2);
-      ctx.fill();
+      const progress = Math.max(0, Math.min(1, this.swapAnimationTimer / this.swapDuration));
+      const t = 1 - progress;
+      drawOrb(ctx, cx + (qxBase - cx) * t, cy + (qyBase - cy) * t, nextBaseR + (queuedBaseR - nextBaseR) * t, this.nextBall.color, 1, 0);
+      drawOrb(ctx, qxBase + (cx - qxBase) * t, qyBase + (cy - qyBase) * t, queuedBaseR + (nextBaseR - queuedBaseR) * t, this.queuedBall.color, 1, 0);
     } else {
-      // Next ball preview at center
+      if (this.queuedBall) {
+        drawOrb(ctx, qxBase + 6, qyBase + 6, this.queuedBall.radius * 0.6, this.queuedBall.color, 1, 0);
+      }
       if (this.nextBall) {
         this.nextBall.x = this.x;
         this.nextBall.y = this.y;
         this.nextBall.draw(ctx);
       }
-      // Queued (backup) ball at lower-right of launcher
-      if (this.queuedBall) {
-        const qRadius = this.queuedBall.radius * 0.6;
-        ctx.fillStyle = this.queuedBall.color;
-        ctx.beginPath();
-        ctx.arc(qxBase, qyBase, qRadius, 0, Math.PI * 2);
-        ctx.fill();
-      }
     }
-    ctx.restore();
   }
 
   loadNextBall() {
@@ -224,22 +306,17 @@ class Ball {
   }
 
   draw(ctx) {
-    ctx.save();
     if (this.isVanishing) {
       const t = Math.max(0, Math.min(1, this.vanishTimer));
-      ctx.globalAlpha = t;
-      const r = this.radius * t;
-      ctx.fillStyle = this.color;
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, r, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.save();
+      ctx.globalAlpha = (1 - t) * 0.8;
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(this.x, this.y, this.radius * (1 + (1 - t) * 1.2), 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      drawOrb(ctx, this.x, this.y, this.radius * (0.4 + 0.6 * t), this.color, t, this.pathIndex * 0.2);
     } else {
-      ctx.fillStyle = this.color;
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-      ctx.fill();
+      drawOrb(ctx, this.x, this.y, this.radius, this.color, 1, this.pathIndex * 0.2);
     }
-    ctx.restore();
   }
 }
 
@@ -384,36 +461,43 @@ class Game {
     ctx.restore();
   }
 
-  // Draw Archimedean spiral path r = a * theta from center outward
+  // Sfondo + percorso in pietra (cache) e buco con teschio
   drawPath() {
-    if (!this.pathPoints || this.pathPoints.length === 0) return;
     const pts = this.pathPoints;
-    this.ctx.save();
-    this.ctx.strokeStyle = '#555';
-    this.ctx.lineWidth = 2;
-    this.ctx.beginPath();
-    this.ctx.moveTo(pts[0].x, pts[0].y);
-    for (let i = 1; i < pts.length; i++) {
-      this.ctx.lineTo(pts[i].x, pts[i].y);
+    if (!this._bd || this._bdW !== this.width || this._bdH !== this.height || this._bdPts !== pts) {
+      this._bd = buildBackdrop(this.width, this.height, pts);
+      this._bdW = this.width; this._bdH = this.height; this._bdPts = pts;
     }
-    this.ctx.stroke();
-    this.ctx.restore();
-    this.drawEndpoint();
+    this.ctx.drawImage(this._bd, 0, 0);
+    if (pts && pts.length) this.drawEndpoint();
   }
 
   drawEndpoint() {
-    if (!this.pathPoints || this.pathPoints.length === 0) return;
     const end = this.pathPoints[this.pathPoints.length - 1];
     const ctx = this.ctx;
+    const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 260);
     ctx.save();
+    ctx.translate(end.x, end.y);
+    const pit = ctx.createRadialGradient(0, 0, 4, 0, 0, 34);
+    pit.addColorStop(0, '#000'); pit.addColorStop(0.55, '#2a0010'); pit.addColorStop(1, 'rgba(255,40,70,0)');
+    ctx.fillStyle = pit;
+    ctx.beginPath(); ctx.arc(0, 0, 34, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowColor = '#ff2b4f'; ctx.shadowBlur = 12 + pulse * 16;
+    ctx.strokeStyle = 'rgba(255,60,90,' + (0.65 + pulse * 0.35).toFixed(2) + ')';
     ctx.lineWidth = 3;
-    ctx.strokeStyle = '#FFD54F';
-    ctx.fillStyle = 'rgba(255, 213, 79, 0.2)';
-    const r = 10;
+    ctx.beginPath(); ctx.arc(0, 0, 24, 0, Math.PI * 2); ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#f1ead6';
+    ctx.beginPath(); ctx.arc(0, -2, 12, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath();
-    ctx.arc(end.x, end.y, r, 0, Math.PI * 2);
+    if (ctx.roundRect) ctx.roundRect(-7, 6, 14, 9, 3); else ctx.rect(-7, 6, 14, 9);
     ctx.fill();
-    ctx.stroke();
+    ctx.fillStyle = '#1a0010';
+    ctx.beginPath(); ctx.arc(-4.5, -2, 3.4, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(4.5, -2, 3.4, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(0, 3); ctx.lineTo(-2, 7); ctx.lineTo(2, 7); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#1a0010'; ctx.lineWidth = 1;
+    for (const x of [-3.5, 0, 3.5]) { ctx.beginPath(); ctx.moveTo(x, 10); ctx.lineTo(x, 15); ctx.stroke(); }
     ctx.restore();
   }
 
