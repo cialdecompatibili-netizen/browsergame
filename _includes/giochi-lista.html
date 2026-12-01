@@ -1,0 +1,26 @@
+{%- comment -%} LISTA GIOCHI stile neon. Uso: {% include giochi-lista.html cat="azione" %} (senza cat = tutti). Dati in _data/giochi.yml. {%- endcomment -%}
+{%- assign gl = site.data.giochi -%}
+{%- if include.cat -%}{%- assign gl = gl | where: "cat", include.cat -%}{%- endif -%}
+{%- if gl.size == 0 -%}
+<p class="gm-soon">&#9889; Nuovi giochi in arrivo presto in questa categoria. Torna a trovarci!</p>
+{%- else -%}
+<div class="gm-grid">
+{%- for g in gl %}
+  <article class="gm-card">
+    <div class="gm-thumb">
+      {%- if g.video %}<video src="{{ g.video | relative_url }}" muted loop playsinline preload="none"></video>{% endif %}
+      <img class="gm-bg" src="{{ g.img | relative_url }}" alt="" loading="lazy">
+      {%- if g.sprite %}<img class="gm-sprite gm-s1" src="{{ g.sprite | relative_url }}" alt="" loading="lazy">{% endif %}
+      {%- if g.sprite2 %}<img class="gm-sprite gm-s2" src="{{ g.sprite2 | relative_url }}" alt="" loading="lazy">{% endif %}
+      <span class="gm-badge">{{ g.badge }}</span>
+      <span class="gm-play">&#9654; GIOCA</span>
+    </div>
+    <div class="gm-body">
+      <a href="{{ g.url | relative_url }}" class="gm-title">{{ g.title }}</a>
+      <p class="gm-desc">{{ g.desc }}</p>
+      {%- if g.controlli %}<div class="gm-meta">&#127918; {{ g.controlli }}</div>{% endif %}
+    </div>
+  </article>
+{%- endfor %}
+</div>
+{%- endif -%}
