@@ -35,24 +35,24 @@
 Giochi:
   - title: "Azione"
     url: /giochi/azione/
-  - title: "Avventura"
-    url: /giochi/avventura/
   - title: "Puzzle"
     url: /giochi/puzzle/
-  - title: "Strategia"
-    url: /giochi/strategia/
-  - title: "Sparatutto"
-    url: /giochi/sparatutto/
+  - title: "Arcade"
+    url: /giochi/arcade/
   - title: "Corse"
     url: /giochi/corse/
+  - title: "Sparatutto"
+    url: /giochi/sparatutto/
+  - title: "Avventura"
+    url: /giochi/avventura/
+  - title: "Strategia"
+    url: /giochi/strategia/
   - title: "Sport"
     url: /giochi/sport/
   - title: "Giochi di ruolo"
     url: /giochi/ruolo/
   - title: "Simulazione"
     url: /giochi/simulazione/
-  - title: "Arcade"
-    url: /giochi/arcade/
   - title: "Giochi di carte"
     url: /giochi/carte/
   - title: "Educativi"

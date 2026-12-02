@@ -13,5 +13,6 @@
 {% for block in blocks %}{% if block.enabled %}
 {% if block.id == 'features' and site.servizi.size > 0 %}{% include home-servizi.html %}
 {% elsif block.id == 'progetti' %}{% include home-progetti.html %}
+{% elsif block.id == 'giochi-categorie' %}<div class="gmh" id="categorie"><section class="gmh-sec"><div class="gmh-wrap"><h2 class="gmh-h2">Scegli il tuo genere</h2><p class="gmh-sub">Le categorie si aggiornano da sole quando aggiungiamo un gioco.</p>{% include giochi-categorie.html %}</div></section></div>
 {% else %}{{ block.html | replace: '__BASEURL__', site.baseurl }}{% endif %}
 {% endif %}{% endfor %}

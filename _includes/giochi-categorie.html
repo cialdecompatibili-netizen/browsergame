@@ -1,0 +1,22 @@
+{%- comment -%}
+CARD CATEGORIE GIOCHI, AUTOMATICHE. Uso: {% include giochi-categorie.html %}
+Legge _data/giochi_categorie.yml (anagrafica, ordine) e _data/giochi.yml (conteggio e immagine automatici).
+Una categoria presente in giochi.yml ma NON in giochi_categorie.yml compare lo stesso in coda (nome = slug).
+Lo stile sta in assets/css/gm-home.css.
+{%- endcomment -%}
+{%- assign tutti = site.data.giochi -%}
+{%- assign known = "|" -%}
+<div class="gmh-cats">
+{%- for c in site.data.giochi_categorie -%}
+  {%- assign known = known | append: c.slug | append: "|" -%}
+  {%- assign gc = tutti | where: "cat", c.slug -%}
+  {%- include giochi-categoria-card.html slug=c.slug nome=c.nome icona=c.icona desc=c.desc forza=c.img n=gc.size primo=gc.first -%}
+{%- endfor -%}
+{%- assign gruppi = tutti | group_by: "cat" -%}
+{%- for g in gruppi -%}
+  {%- assign chiave = "|" | append: g.name | append: "|" -%}
+  {%- unless known contains chiave -%}
+    {%- include giochi-categoria-card.html slug=g.name nome=g.name icona="🎮" desc="" forza="" n=g.items.size primo=g.items.first -%}
+  {%- endunless -%}
+{%- endfor -%}
+</div>

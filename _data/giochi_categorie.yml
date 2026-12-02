@@ -1,0 +1,54 @@
+# CATEGORIE GIOCHI: UNICA FONTE per le card della home (_includes/giochi-categorie.html).
+# I NUMERI e l'IMMAGINE di ogni card sono AUTOMATICI: contano i giochi di _data/giochi.yml con cat = slug
+# e usano l'img del primo gioco. Qui si scrive solo l'anagrafica. Categoria senza giochi = card "In arrivo".
+# NUOVA CATEGORIA: aggiungi un blocco (slug, nome, icona, desc) e lancia: python automation\sync_giochi.py
+#   (crea _pages/giochi-<slug>.md e aggiorna il sottomenu Giochi). L'ordine di questo file e' l'ordine delle card.
+# img: facoltativo, forza l'immagine della card al posto di quella automatica.
+- slug: azione
+  nome: "Azione"
+  icona: "⚡"
+  desc: "Riflessi, salti e sparatorie a scorrimento."
+- slug: puzzle
+  nome: "Puzzle"
+  icona: "🧩"
+  desc: "Logica, sfere colorate e rompicapi."
+- slug: arcade
+  nome: "Arcade"
+  icona: "🕹️"
+  desc: "I classici da sala giochi, in un click."
+- slug: corse
+  nome: "Corse"
+  icona: "🏎️"
+  desc: "Velocita' e curve al limite."
+- slug: sparatutto
+  nome: "Sparatutto"
+  icona: "🎯"
+  desc: "Mira, spara e sopravvivi alle ondate."
+- slug: avventura
+  nome: "Avventura"
+  icona: "🗺️"
+  desc: "Esplora mondi e risolvi enigmi."
+- slug: strategia
+  nome: "Strategia"
+  icona: "♟️"
+  desc: "Pianifica, costruisci, difendi."
+- slug: sport
+  nome: "Sport"
+  icona: "⚽"
+  desc: "Sfide sportive contro il computer."
+- slug: ruolo
+  nome: "Giochi di ruolo"
+  icona: "🛡️"
+  desc: "Eroi, missioni e potenziamenti."
+- slug: simulazione
+  nome: "Simulazione"
+  icona: "🏗️"
+  desc: "Gestisci, costruisci e fai crescere."
+- slug: carte
+  nome: "Giochi di carte"
+  icona: "🃏"
+  desc: "Carte, solitari e sfide di mazzo."
+- slug: educativi
+  nome: "Educativi"
+  icona: "🎓"
+  desc: "Imparare giocando."

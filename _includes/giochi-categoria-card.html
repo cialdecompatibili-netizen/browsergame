@@ -1,0 +1,12 @@
+{%- comment -%} Singola card categoria, usata solo da giochi-categorie.html. Parametri: slug nome icona desc forza n primo. {%- endcomment -%}
+{%- assign immagine = include.forza -%}
+{%- if immagine == "" or immagine == nil -%}{%- assign immagine = include.primo.img -%}{%- endif -%}
+<a class="gmh-cat{% if include.n == 0 %} gmh-empty{% endif %}" href="{{ '/giochi/' | append: include.slug | append: '/' | relative_url }}">
+  <span class="gmh-cat-bg"{% if immagine and immagine != "" %} style="background-image:url('{{ immagine | relative_url }}')"{% endif %}></span>
+  <span class="gmh-cat-ico" aria-hidden="true">{{ include.icona }}</span>
+  <span class="gmh-cat-body">
+    <b class="gmh-cat-nome">{{ include.nome }}</b>
+    {%- if include.desc and include.desc != "" -%}<span class="gmh-cat-desc">{{ include.desc }}</span>{%- endif -%}
+    <span class="gmh-cat-n">{% if include.n == 0 %}In arrivo{% elsif include.n == 1 %}1 gioco{% else %}{{ include.n }} giochi{% endif %}</span>
+  </span>
+</a>
