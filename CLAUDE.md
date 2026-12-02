@@ -130,3 +130,10 @@ Tutto da Desktop Commander sul PC di Mirco, con Python. Il connettore GitHub non
 
 ## Giochi open source (01/12/2026)
 - Metodo piu veloce: git clone --depth 1 di una repo MIT con gioco statico, copiare index.html + js/style/meta in giochi/<categoria>/<nome>/ (es. giochi/azione/space-shooter/) (Jekyll copia le cartelle senza front matter cosi come sono), tenere LICENSE.txt, togliere frasi tipo 'versione ufficiale'. Gioco attuale: space-shooter (MIT) -> /giochi/azione/space-shooter/ (NON usare /play/). Aggiungere ogni gioco anche in _data/giochi.yml. Controllare sempre licenza e link esterni/analytics prima di copiare.
+
+## Filosofia: tutto automatico (02/12/2026)
+- Niente lavoro manuale ripetuto: ogni elemento derivato (card categorie, voci menu, numero giochi nel sottomenu) si genera da `_data/` + `automation/sync_giochi.py`. Aggiungi un gioco in `_data/giochi.yml` e il resto segue da solo.
+- Categorie: `_data/giochi_categorie.yml` -> `sync_giochi.py` crea pagina + voce in `sottomenu.yml` (con `cat:`). Card via `_includes/giochi-categorie.html` e `giochi-categoria-card.html`.
+- Numero giochi nel sottomenu: calcolato in `_includes/masthead.html` (conta i giochi per `cat`), stile `.nv__count` in `gm-home.css`. Categorie vuote mostrano 0. Non scrivere mai numeri a mano.
+- Prima di fare a mano qualcosa che si ripete, farlo scrivere allo script. Fix minimali e veloci, niente codice nuovo se basta un dato.
+- Windows/PowerShell: l'errore rosso dopo `git push` e' solo stderr di git, se il push e' ok va bene cosi.
