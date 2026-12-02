@@ -94,7 +94,7 @@
                   {%- if k.divider -%}
                     <div class="nv__divider" role="separator"></div>
                   {%- elsif k.title and k.url -%}
-                    <a class="nv__dd-item" href="{% if k.url contains '://' %}{{ k.url }}{% else %}{{ k.url | relative_url }}{% endif %}">{{ k.title }}</a>
+                    <a class="nv__dd-item" href="{% if k.url contains '://' %}{{ k.url }}{% else %}{{ k.url | relative_url }}{% endif %}">{{ k.title }}{% if k.cat %}{% assign gm_n = site.data.giochi | where: "cat", k.cat | size %} <span class="nv__count">{{ gm_n }}</span>{% endif %}</a>
                   {%- endif -%}
                 {%- endfor -%}
               {%- elsif item.title == 'Shop' -%}

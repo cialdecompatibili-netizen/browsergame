@@ -35,3 +35,6 @@
 @media(max-width:640px){.gmh-hero::before{background:linear-gradient(180deg,#070816cc,#070816ee)}.gmh-cats{grid-template-columns:1fr 1fr}.gmh-cat{min-height:150px}.gmh-cat-desc{display:none}}
 @media(max-width:380px){.gmh-cats{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.gmh-cat,.gmh-cat-bg,.gmh-btn{transition:none}}
+
+/* Numero giochi accanto alla voce del sottomenu (masthead.html, classe nv__count) */
+.nv__count{display:inline-block;margin-left:.5em;min-width:1.6em;padding:0 .45em;border-radius:999px;background:rgba(255,255,255,.14);font-size:.8em;line-height:1.6;text-align:center;font-weight:700}

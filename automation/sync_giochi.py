@@ -26,7 +26,7 @@ for slug, nome in cats:
 
 sm = R / "_data/sottomenu.yml"
 t = sm.read_text(encoding="utf-8")
-voci = "".join(f'  - title: "{n}"\n    url: /giochi/{s}/\n' for s, n in cats)
+voci = "".join(f'  - title: "{n}"\n    url: /giochi/{s}/\n    cat: {s}\n' for s, n in cats)  # "cat" = chiave che masthead.html usa per contare i giochi e mostrare il numero accanto alla voce
 m = re.search(r"(?m)^Giochi:\n((?:[ \t]+.*\n?|\n)*)", t)
 nuovo = "Giochi:\n" + voci
 if m:
